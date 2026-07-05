@@ -1,26 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/container-queries";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-error: #ffb4ab;
+  --color-surface-bright: #363942;
+  --color-tertiary-fixed-dim: #ffb595;
+  --color-secondary-fixed: #f6d9ff;
+  --color-on-tertiary-container: #4c1a00;
+  --color-on-tertiary-fixed-variant: #7c2e00;
+  --color-secondary: #e9b3ff;
+  --color-on-secondary-fixed: #310048;
+  --color-on-tertiary: #571e00;
+  --color-on-primary-fixed-variant: #004493;
+  --color-inverse-primary: #005bc1;
+  --color-inverse-surface: #e0e2ed;
+  --color-on-surface: #e0e2ed;
+  --color-surface: #10131b;
+  --color-secondary-container: #7d01b1;
+  --color-surface-container-high: #272a32;
+  --color-on-error: #690005;
+  --color-secondary-fixed-dim: #e9b3ff;
+  --color-on-primary-container: #00285c;
+  --color-on-tertiary-fixed: #351000;
+  --color-on-error-container: #ffdad6;
+  --color-surface-container-low: #181c23;
+  --color-primary-fixed: #d8e2ff;
+  --color-primary-container: #4b8eff;
+  --color-outline: #8b90a0;
+  --color-surface-dim: #10131b;
+  --color-surface-tint: #adc6ff;
+  --color-on-primary: #002e69;
+  --color-surface-container-highest: #31353d;
+  --color-primary: #adc6ff;
+  --color-outline-variant: #414755;
+  --color-surface-variant: #31353d;
+  --color-tertiary-fixed: #ffdbcc;
+  --color-surface-container-lowest: #0b0e16;
+  --color-error-container: #93000a;
+  --color-on-primary-fixed: #001a41;
+  --color-inverse-on-surface: #2d3039;
+  --color-background: #10131b;
+  --color-on-surface-variant: #c1c6d7;
+  --color-tertiary: #ffb595;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-on-background: #e0e2ed;
+  --color-surface-container: #1c2028;
+  --color-tertiary-container: #ef6719;
+  --color-on-secondary-container: #e5a9ff;
+  --color-on-secondary: #510074;
+  --color-on-secondary-fixed-variant: #7200a3;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --spacing-stack-xl: 8rem;
+  --spacing-margin-mobile: 1.5rem;
+  --spacing-stack-sm: 1.5rem;
+  --spacing-gutter: 2rem;
+  --spacing-stack-md: 4rem;
+  --spacing-container-max: 1200px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-display-xl: "Inter", sans-serif;
+  --font-label-sm: "Inter", sans-serif;
+  --font-headline-lg: "Inter", sans-serif;
+  --font-subheading: "Inter", sans-serif;
+  --font-headline-lg-mobile: "Inter", sans-serif;
+  --font-body-base: "Inter", sans-serif;
+
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 1.1;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-xl--font-weight: 700;
+
+  --text-label-sm: 13px;
+  --text-label-sm--line-height: 1;
+  --text-label-sm--letter-spacing: 0.05em;
+  --text-label-sm--font-weight: 500;
+
+  --text-headline-lg: 48px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.5;
+  --text-subheading--letter-spacing: 0em;
+  --text-subheading--font-weight: 400;
+
+  --text-headline-lg-mobile: 36px;
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-lg-mobile--letter-spacing: -0.02em;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-body-base: 16px;
+  --text-body-base--line-height: 1.6;
+  --text-body-base--letter-spacing: 0em;
+  --text-body-base--font-weight: 400;
+
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  --animate-glow: glow 3s ease-in-out infinite alternate;
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 10px rgba(173, 198, 255, 0.2); }
+    100% { box-shadow: 0 0 30px rgba(173, 198, 255, 0.6); }
+  }
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-blob {
+  animation: blob 10s infinite;
+}
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom Utilities for Glassmorphism and Glows */
+@utility glass-panel {
+    background: rgba(22, 22, 22, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:hover {
+        border-color: rgba(173, 198, 255, 0.2);
+        box-shadow: 0 0 40px rgba(173, 198, 255, 0.05);
+    }
+}
+@utility text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg, #FFFFFF, #ADC6FF);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0B0B;
+}
+::-webkit-scrollbar-thumb {
+    background: #31353D;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #414755;
+}
+
+/* Magnetic button effect container */
+.magnetic-wrap {
+    display: inline-block;
+    position: relative;
+}
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
